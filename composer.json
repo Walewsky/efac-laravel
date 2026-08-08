@@ -1,0 +1,49 @@
+{
+    "name": "g-efac/laravel",
+    "description": "Integracion de Laravel para el SDK de G-eFac (facturacion electronica e-CF)",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.2",
+        "g-efac/sdk": "^0.2",
+        "illuminate/support": "^12.0",
+        "illuminate/contracts": "^12.0",
+        "guzzlehttp/guzzle": "^7.9",
+        "guzzlehttp/psr7": "^2.7"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0",
+        "phpunit/phpunit": "^11.5",
+        "phpstan/phpstan": "^2.0",
+        "laravel/pint": "^1.18"
+    },
+    "autoload": {
+        "psr-4": {
+            "Efac\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Efac\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Efac\\Laravel\\EfacServiceProvider"
+            ],
+            "aliases": {
+                "Efac": "Efac\\Laravel\\Efac"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "stan": "phpstan analyse",
+        "lint": "pint --test"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
